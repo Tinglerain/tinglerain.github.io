@@ -116,17 +116,23 @@ for (const [field] of [...fields, ["Other"]]) {
         /src="assets\/media\//g,
         'src="' + relative(routes.get(n.id), "assets/media") + "/",
       );
-      html = html.replace(
-        /<h([1-6])>(.*?)<\/h\1>/gs,
-        (_, level, heading) =>
+      html = html.replace(/<h([1-6])>(.*?)<\/h\1>/gs, (_, level, heading) => {
+        if (heading.includes('class="katex-display"'))
+          return (
+            '\n\n<div id="' + headingId(heading) + '">' + heading + "</div>\n\n"
+          );
+        // Markdown headings must stay on one line; KaTeX SVG path data may
+        // contain line breaks inside HTML attributes.
+        return (
           "\n\n" +
           "#".repeat(Math.min(6, +level - minLevel + 2)) +
           " " +
-          heading +
+          heading.replace(/\r?\n\s*/g, " ") +
           " {#" +
           headingId(heading) +
-          "}\n\n",
-      );
+          "}\n\n"
+        );
+      });
       write(routes.get(n.id), "# " + title(n.title) + "\n\n" + html + "\n");
     }
     let map = "";

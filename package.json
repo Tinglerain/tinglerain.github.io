@@ -4,7 +4,7 @@
   "description": "",
   "scripts": {
     "build": "python -m mkdocs build --clean",
-    "test": "node scripts/check.cjs && python scripts/check-links.py",
+    "test": "node scripts/check.cjs && python scripts/check-links.py && python scripts/check-formulas.py",
     "model:build": "node model/build.cjs",
     "model:export": "node model/export.cjs",
     "model:test": "node model/check.cjs",

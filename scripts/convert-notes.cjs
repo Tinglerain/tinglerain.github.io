@@ -9,7 +9,8 @@ const vault =
   ["../../KnowledgeBase", "../KnowledgeBase"].find((candidate) =>
     fs.existsSync(p.join(candidate, base)),
   );
-if (!vault) throw new Error("找不到 KnowledgeBase，请设置 KNOWLEDGEBASE_PATH。");
+if (!vault)
+  throw new Error("找不到 KnowledgeBase，请设置 KNOWLEDGEBASE_PATH。");
 const dir = p.resolve(vault) + "/";
 const out = "assets/";
 fs.mkdirSync(out + "media", { recursive: true });
@@ -200,6 +201,15 @@ for (let n of notes) {
       missing.add(key);
       return save(label);
     },
+  );
+  // A display equation followed immediately by a horizontal rule must not
+  // become a Markdown setext heading. Separate the rule before parsing.
+  body = body.replace(
+    /(^|\n)([ \t]*)(\uE000(\d+)\uE001)[ \t]*\n(?=[ \t]*-{3,}[ \t]*(?:\n|$))/g,
+    (match, start, indent, token, slot) =>
+      slots[slot]?.includes('class="katex-display"')
+        ? start + indent + token + "\n\n"
+        : match,
   );
   n.html = md
     .render(body)

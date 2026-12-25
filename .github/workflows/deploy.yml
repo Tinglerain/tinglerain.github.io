@@ -31,6 +31,8 @@ jobs:
         run: python -m mkdocs build --strict
       - name: Check links
         run: python scripts/check-links.py
+      - name: Check formula markup
+        run: python scripts/check-formulas.py
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist
