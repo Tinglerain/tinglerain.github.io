@@ -1,0 +1,124 @@
+body:has(.scene) .md-main {
+  margin-top: -4.8rem;
+}
+body:has(.scene) .md-main__inner {
+  display: block;
+  max-width: none;
+  margin: 0;
+}
+body:has(.scene) .md-content__inner {
+  margin: 0;
+  padding: 0;
+}
+body:has(.scene) .md-content__inner:before {
+  display: none;
+}
+body:has(.scene) .md-header,
+body:has(.scene) .md-tabs {
+  transition:
+    background 0.3s,
+    color 0.3s;
+}
+body:has(.scene) .md-tabs {
+  position: relative;
+  z-index: 3;
+}
+body:has(.scene):not(.hero-scrolled)[data-md-color-scheme="default"]
+  .md-header {
+  background: linear-gradient(#edf5f7db, #edf5f700);
+  color: #163839;
+  box-shadow: none;
+}
+body:has(.scene):not(.hero-scrolled)[data-md-color-scheme="slate"] .md-header {
+  background: linear-gradient(#0d222bd6, transparent);
+  box-shadow: none;
+}
+body:has(.scene):not(.hero-scrolled) .md-tabs {
+  background: transparent;
+}
+body:has(.scene):not(.hero-scrolled)[data-md-color-scheme="default"] .md-tabs {
+  color: #163839;
+}
+body:has(.scene):not(.hero-scrolled)[data-md-color-scheme="default"]
+  .md-header__button.md-logo
+  img {
+  filter: brightness(0) saturate(100%) invert(28%) sepia(10%) saturate(2107%)
+    hue-rotate(132deg);
+}
+.scene {
+  height: 100svh;
+  --paper: var(--md-default-bg-color);
+  --campus-photo: url("assets/media/zijingang.jpeg");
+}
+.dark .scene {
+  --campus-photo: url("assets/media/statue.jpg");
+}
+.scene .words {
+  width: 90%;
+  margin: auto;
+  z-index: 2;
+}
+.scene .words h1 {
+  color: inherit;
+  margin: 0 0 14px;
+}
+.scene .entry a {
+  color: white;
+}
+.scene .landscape {
+  z-index: -1;
+}
+body:has(.scene):not(.hero-scrolled)[data-md-color-scheme="default"]
+  .md-search__form {
+  background: #ffffff85;
+  color: #163839;
+  backdrop-filter: blur(12px);
+}
+body:has(.scene):not(.hero-scrolled)[data-md-color-scheme="default"]
+  .md-search__input::placeholder {
+  color: #386864;
+}
+.scene .lower {
+  color: white;
+}
+@media (min-aspect-ratio: 1.77) and (min-width: 1001px) {
+  .scene .landscape :is(canvas, .character-poster) {
+    width: min(100vw, 177.68svh);
+    height: auto;
+    right: 0;
+    top: auto;
+    bottom: 0;
+  }
+}
+.scene .lower {
+  display: flex;
+  cursor: pointer;
+  text-decoration: none;
+  font-size: 10px;
+}
+.homeIndex {
+  width: min(92%, 1344px);
+  margin: auto;
+  --ink: var(--md-default-fg-color);
+  --line: var(--md-default-fg-color--lightest);
+  --muted: var(--md-default-fg-color--light);
+  --blue: var(--md-accent-fg-color);
+}
+.homeIndex h2,
+.homeIndex h3 {
+  color: var(--md-default-fg-color);
+}
+.homeIndex a {
+  color: inherit;
+}
+.homeIndex a:hover {
+  color: var(--md-accent-fg-color);
+}
+#course-directory {
+  scroll-margin-top: 4rem;
+}
+@media (max-width: 76.234375em) {
+  body:has(.scene) .md-main {
+    margin-top: -2.4rem;
+  }
+}

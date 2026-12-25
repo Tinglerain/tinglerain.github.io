@@ -1,0 +1,34 @@
+{% extends "main.html" %}
+{% block extrahead %}
+  {{ super() }}
+  <link rel="preload" as="image" href="{{ 'assets/media/yanran-poster.webp' | url }}" fetchpriority="high">
+{% endblock %}
+{% block content %}
+<section class="scene">
+  <div class="landscape"><img class="character-poster" src="{{ 'assets/media/yanran-poster.webp' | url }}" width="1672" height="941" alt="" aria-hidden="true" fetchpriority="high" decoding="sync"><canvas id="character" width="1672" height="941" style="position:absolute"></canvas></div>
+  <div class="wrap words">
+    <div class="location"><span></span> ZJU / INFORMATION ENGINEERING</div>
+    <h1 id="tinglerain">Tinglerain</h1>
+    <p>一点浩然气，千里快哉风</p>
+    <div class="entry"><a href="#course-directory">本科课程 →</a></div>
+  </div>
+  <a class="lower" href="#course-directory" aria-label="查看课程">SCROLL<span></span></a>
+</section>
+<div class="homeIndex" id="course-directory">
+  <section>
+    <h2>本科课程</h2>
+    <div>
+    {% for subject in nav.items[1].children %}
+      <div class="indexRow">
+        <h3><a href="{{ subject.children[0].children[0].url | url }}">{{ subject.title }}</a></h3>
+        <div class="indexCourses">
+          {% for course in subject.children %}
+            <a href="{{ course.children[0].url | url }}">{{ course.title }}</a>
+          {% endfor %}
+        </div>
+      </div>
+    {% endfor %}
+    </div>
+  </section>
+</div>
+{% endblock %}

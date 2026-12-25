@@ -1,0 +1,87 @@
+[data-md-color-scheme="default"] {
+  --md-primary-fg-color: #204e51;
+  --md-accent-fg-color: #057f77;
+}
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color: #142c2f;
+  --md-accent-fg-color: #90d8ca;
+}
+.knowledge-map {
+  overflow: auto;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 8px;
+  padding: 16px;
+  background: radial-gradient(
+      var(--md-default-fg-color--lightest) 1px,
+      transparent 1px
+    )
+    0 0/16px 16px;
+}
+.knowledge-map svg {
+  width: 100%;
+  min-width: 640px;
+  height: auto;
+}
+.knowledge-map rect {
+  fill: var(--md-default-bg-color);
+  stroke: var(--md-accent-fg-color);
+  stroke-opacity: 0.6;
+}
+.knowledge-map text {
+  fill: var(--md-default-fg-color);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+.knowledge-map [role="link"] {
+  cursor: pointer;
+}
+.knowledge-map [role="link"]:is(:hover, :focus) rect {
+  stroke-width: 3;
+}
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 8px 0;
+}
+.md-typeset .scroll {
+  overflow: auto;
+}
+.md-typeset h1 {
+  font-weight: 650;
+  color: var(--md-default-fg-color);
+}
+.md-typeset h2 {
+  font-weight: 600;
+}
+.md-header__button.md-logo img {
+  filter: brightness(0) invert(1);
+}
+
+@view-transition {
+  navigation: auto;
+}
+@keyframes homeReveal {
+  from {
+    clip-path: circle(0 at var(--reveal-x, 50%) var(--reveal-y, 50%));
+  }
+  to {
+    clip-path: circle(145vmax at var(--reveal-x, 50%) var(--reveal-y, 50%));
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.home-reveal::view-transition-new(root) {
+    animation: homeReveal 0.48s cubic-bezier(0.55, 0.08, 0.21, 1) both;
+    mix-blend-mode: normal;
+    z-index: 2;
+  }
+  html.home-reveal::view-transition-old(root) {
+    animation: none;
+    mix-blend-mode: normal;
+    z-index: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+}

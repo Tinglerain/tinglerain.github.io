@@ -1,0 +1,35 @@
+{
+  "name": "tinglerainnotes",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "build": "python -m mkdocs build --clean",
+    "test": "node scripts/check.cjs && python scripts/check-links.py",
+    "model:build": "node model/build.cjs",
+    "model:export": "node model/export.cjs",
+    "model:test": "node model/check.cjs",
+    "sync": "node scripts/sync.cjs",
+    "update": "npm run sync && npm run build",
+    "preview": "node scripts/preview.cjs"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "commonjs",
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "highlight.js": "^11.13.0",
+    "katex": "^0.19.1",
+    "lz-string": "^1.5.0",
+    "markdown-it": "^15.2.1",
+    "markdown-it-footnote": "^4.1.0",
+    "markdown-it-mark": "^4.0.0",
+    "markdown-it-task-lists": "^2.1.1",
+    "playwright": "^1.66.1",
+    "three": "^0.188.0",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.3"
+  },
+  "private": true
+}

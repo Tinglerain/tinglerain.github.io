@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block extrahead %}
+  {{ super() }}
+  <script src="{{ 'site.js' | url }}"></script>
+  {% if not page.is_homepage %}<link rel="prefetch" as="image" href="{{ 'assets/media/yanran-poster.webp' | url }}">{% endif %}
+{% endblock %}

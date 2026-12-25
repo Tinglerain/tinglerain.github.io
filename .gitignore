@@ -1,0 +1,15 @@
+/node_modules/
+/assets/
+/dist/
+/.cache/
+/.venv/
+__pycache__/
+*.pyc
+*.log
+.env
+/model/Yanran.glb
+/model/zijingang-desktop.png
+/model/zijingang-tablet.png
+/model/zijingang-phone.png
+
+usage.md
