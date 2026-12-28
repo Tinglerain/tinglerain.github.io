@@ -58,6 +58,13 @@ body:has(.scene):not(.hero-scrolled)[data-md-color-scheme="default"]
   margin: auto;
   z-index: 2;
 }
+@media (min-width: 1001px) and (min-aspect-ratio: 13/10) {
+  .scene .words {
+    /* Align with the first Material tab where space permits. */
+    padding-left: clamp(3%, 45vw - 29.7rem, 7%);
+    translate: 0 min(5svh, 44px);
+  }
+}
 .scene .words h1 {
   color: inherit;
   margin: 0 0 14px;

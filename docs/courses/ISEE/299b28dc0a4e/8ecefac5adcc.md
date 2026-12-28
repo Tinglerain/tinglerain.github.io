@@ -2,46 +2,46 @@
 
 <p>前置知识：</p>
 <ul>
-<li><a href="c9e5fc4e18e4.html">储能元件</a></li>
+<li><a href="977f93f790bf.html">储能元件</a></li>
 </ul>
 <blockquote>
 <p><strong><strong>Table of Contents</strong></strong></p>
 <ul>
-<li><a href="7e9240800ad6.html#section-5c2e33f03b35">1. 换路定则</a></li>
-<li><a href="7e9240800ad6.html#section-ee3252bd5027">2. 一阶动态电路时域分析</a>
+<li><a href="8ecefac5adcc.html#section-5c2e33f03b35">1. 换路定则</a></li>
+<li><a href="8ecefac5adcc.html#section-ee3252bd5027">2. 一阶动态电路时域分析</a>
 <ul>
-<li><a href="7e9240800ad6.html#section-a61eb35d9de2">2.1 一阶电路的零输入响应</a>
+<li><a href="8ecefac5adcc.html#section-a61eb35d9de2">2.1 一阶电路的零输入响应</a>
 <ul>
-<li><a href="7e9240800ad6.html#section-01bde6bff16b">2.1.1 RC电路的零输入响应</a></li>
-<li><a href="7e9240800ad6.html#section-86bb0c04472d">2.1.2 RL电路的零输入响应</a></li>
+<li><a href="8ecefac5adcc.html#section-01bde6bff16b">2.1.1 RC电路的零输入响应</a></li>
+<li><a href="8ecefac5adcc.html#section-86bb0c04472d">2.1.2 RL电路的零输入响应</a></li>
 </ul>
 </li>
-<li><a href="7e9240800ad6.html#section-4f75b8434a58">2.2 一阶电路的零状态响应</a>
+<li><a href="8ecefac5adcc.html#section-4f75b8434a58">2.2 一阶电路的零状态响应</a>
 <ul>
-<li><a href="7e9240800ad6.html#section-599ae6c0189c">2.2.1 RC电路的零状态响应</a></li>
-<li><a href="7e9240800ad6.html#section-0f564ab4abde">2.2.2 RL电路的零状态响应</a></li>
+<li><a href="8ecefac5adcc.html#section-599ae6c0189c">2.2.1 RC电路的零状态响应</a></li>
+<li><a href="8ecefac5adcc.html#section-0f564ab4abde">2.2.2 RL电路的零状态响应</a></li>
 </ul>
 </li>
-<li><a href="7e9240800ad6.html#section-545f67662462">2.3 一阶电路的全响应</a></li>
-<li><a href="7e9240800ad6.html#section-561075b2fcff">2.4 一阶电路解题方法</a></li>
+<li><a href="8ecefac5adcc.html#section-545f67662462">2.3 一阶电路的全响应</a></li>
+<li><a href="8ecefac5adcc.html#section-561075b2fcff">2.4 一阶电路解题方法</a></li>
 </ul>
 </li>
-<li><a href="7e9240800ad6.html#section-a21d7ca2945d">3. 二阶动态电路时域分析</a>
+<li><a href="8ecefac5adcc.html#section-a21d7ca2945d">3. 二阶动态电路时域分析</a>
 <ul>
-<li><a href="7e9240800ad6.html#section-5c9d8af687c5">3.1 二阶电路的零输入响应</a>
+<li><a href="8ecefac5adcc.html#section-5c9d8af687c5">3.1 二阶电路的零输入响应</a>
 <ul>
-<li><a href="7e9240800ad6.html#section-85b6af11d909">3.1.1 非振荡放电过程</a></li>
-<li><a href="7e9240800ad6.html">3.1.2 振荡放电过程</a></li>
-<li><a href="7e9240800ad6.html">3.1.3 临界非振荡过程</a></li>
+<li><a href="8ecefac5adcc.html#section-85b6af11d909">3.1.1 非振荡放电过程</a></li>
+<li><a href="8ecefac5adcc.html">3.1.2 振荡放电过程</a></li>
+<li><a href="8ecefac5adcc.html">3.1.3 临界非振荡过程</a></li>
 </ul>
 </li>
-<li><a href="7e9240800ad6.html#section-08a898212d7a">3.2 二阶电路的零状态响应和全响应</a></li>
-<li><a href="7e9240800ad6.html#section-7eeed1de9892">3.3 二阶电路解题方法</a></li>
+<li><a href="8ecefac5adcc.html#section-08a898212d7a">3.2 二阶电路的零状态响应和全响应</a></li>
+<li><a href="8ecefac5adcc.html#section-7eeed1de9892">3.3 二阶电路解题方法</a></li>
 </ul>
 </li>
-<li><a href="7e9240800ad6.html#section-c4d78af8286e">4. 电路的阶跃响应</a></li>
-<li><a href="7e9240800ad6.html#section-b0ba2ebae210">5. 电路的冲激响应</a></li>
-<li><a href="7e9240800ad6.html#section-d956efc1bed0">6. 状态方程</a></li>
+<li><a href="8ecefac5adcc.html#section-c4d78af8286e">4. 电路的阶跃响应</a></li>
+<li><a href="8ecefac5adcc.html#section-b0ba2ebae210">5. 电路的冲激响应</a></li>
+<li><a href="8ecefac5adcc.html#section-d956efc1bed0">6. 状态方程</a></li>
 </ul>
 </blockquote>
 <p>学习本章前，建议先学习常微分方程<br>
