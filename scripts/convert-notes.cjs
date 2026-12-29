@@ -3,15 +3,27 @@ const fs = require("node:fs"),
   hl = require("highlight.js"),
   katex = require("katex");
 process.chdir(__dirname + "/..");
-const base = "课内学习/知识中心";
+// Only these course folders are public. Their IDs are permanent URL components.
+const courses = require("./public-courses.json");
+const noteIds = require("./note-ids.json");
+const folders = Object.keys(courses);
 const vault =
   process.env.KNOWLEDGEBASE_PATH ||
   ["../../KnowledgeBase", "../KnowledgeBase"].find((candidate) =>
-    fs.existsSync(p.join(candidate, base)),
+    fs.existsSync(p.join(candidate, "_Attachments")),
   );
-if (!vault)
-  throw new Error("找不到 KnowledgeBase，请设置 KNOWLEDGEBASE_PATH。");
+if (!vault || !folders.length)
+  throw new Error(
+    "找不到知识库或公开课程，请检查 KNOWLEDGEBASE_PATH 和 public-courses.json。",
+  );
 const dir = p.resolve(vault) + "/";
+for (const folder of folders) {
+  if (
+    !/^[^._/\\][^/\\]*\/[^._/\\][^/\\]*$/.test(folder) ||
+    !fs.statSync(p.join(dir, folder), { throwIfNoEntry: false })?.isDirectory()
+  )
+    throw new Error("公开课程目录不存在或路径无效：" + folder);
+}
 const out = "assets/";
 fs.mkdirSync(out + "media", { recursive: true });
 for (const name of ["zijingang.jpeg", "statue.jpg", "yanran-poster.webp"]) {
@@ -33,62 +45,66 @@ for (let lib of ["katex", "highlight.js"])
   );
 let groups = [],
   notes = [],
-  images = new Map(),
   missing = new Set(),
   media = new Map(),
   errors = [],
   edges = 0;
-function walkCourses(root) {
+function walkCourse(folder, g) {
+  const name = p.basename(folder);
+  groups.push({
+    id: courses[folder],
+    name,
+    map: require("./course-map.cjs")(
+      p.join(dir, folder, name + ".excalidraw.md"),
+    ),
+  });
   for (const rel of fs
-    .readdirSync(dir + root, { recursive: true })
+    .readdirSync(dir + folder, { recursive: true })
     .map((v) => v.replaceAll("\\", "/"))
     .sort()) {
-    let file = root + "/" + rel,
-      parts = rel.split("/"),
-      [a, b] = parts;
-    if (!fs.existsSync(dir + file)) continue;
-    if (a === "Excalidraw" || parts.some((x) => x.startsWith("."))) continue;
-    if (/\.(png|jpe?g|webp|gif)$/i.test(file)) {
-      images.set(p.basename(file).toLowerCase(), file);
+    const parts = rel.split("/");
+    if (
+      !rel.endsWith(".md") ||
+      rel.endsWith(".excalidraw.md") ||
+      rel === name + ".md" ||
+      parts.some((part) => part.startsWith("."))
+    )
       continue;
-    }
-    if (!file.endsWith(".md")) continue;
-    let name = b;
-    let g = groups.findIndex((x) => x.name === name);
-    if (g < 0)
-      g =
-        groups.push({
-          id: stamp(root + "/" + name),
-          name,
-        }) - 1;
-    let raw = fs
-      .readFileSync(dir + file, "utf8")
-      .replace(/\r/g, "")
+    const file = folder + "/" + rel;
+    if (!fs.lstatSync(dir + file).isFile()) continue;
+    const source = fs.readFileSync(dir + file, "utf8").replace(/\r/g, "");
+    if (/^publish:\s*false/m.test(source.slice(0, 300))) continue;
+    const raw = source
       .replace(/^\uFEFF?---\n[\s\S]*?\n---\n/, "")
       .replace(/^课程主页[：:].*$/gm, "")
       .trim();
-    if (
-      !raw ||
-      /^publish:\s*false/m.test(
-        fs.readFileSync(dir + file, "utf8").slice(0, 300),
-      )
-    )
-      continue;
+    if (!raw) continue;
     notes.push({
-      id: require("./note-ids.json")[file] || stamp(file),
+      id: noteIds[file] || stamp(file),
       title: p.basename(file, ".md"),
-      chapter: parts.slice(2, -1).join(" / "),
+      chapter: parts.slice(0, -1).join(" / "),
       g,
       raw,
       refs: [],
     });
   }
 }
-walkCourses(base);
-for (const group of groups) {
-  group.map = require("./course-map.cjs")(
-    p.join(dir, base, "Excalidraw", group.name + ".md"),
-  );
+folders.forEach(walkCourse);
+const ids = new Set();
+for (const { id } of [...groups, ...notes]) {
+  if (!/^[a-f0-9]{12}$/.test(id) || ids.has(id))
+    throw new Error("无效或重复的网页 ID：" + id);
+  ids.add(id);
+}
+
+// Pasted images can still be in the attachment root before classification.
+function findImage(g, name) {
+  if (!/\.(png|jpe?g|webp|gif)$/i.test(name)) return;
+  for (const folder of [folders[g], ""]) {
+    const file = p.join("_Attachments", folder, name);
+    if (fs.lstatSync(dir + file, { throwIfNoEntry: false })?.isFile())
+      return file;
+  }
 }
 const md = require("markdown-it")({
   breaks: true,
@@ -159,8 +175,8 @@ for (let n of notes) {
         [path, anchor] = dest.split("#"),
         key = p.basename(path, ".md"),
         label = esc(alias || key || anchor || "");
-      if (v[0] === "!" && images.has(key.toLowerCase())) {
-        let src = images.get(key.toLowerCase());
+      const src = v[0] === "!" && findImage(n.g, key);
+      if (src) {
         if (!media.has(src)) {
           let url =
             out + "media/" + stamp(fs.readFileSync(dir + src)) + p.extname(src);

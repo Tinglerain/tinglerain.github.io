@@ -2,7 +2,7 @@
 
 <p>前置知识：</p>
 <ul>
-<li><a href="ec4e274d726f.html">折射与薄透镜</a></li>
+<li><a href="8b60d78be564.html">折射与薄透镜</a></li>
 </ul>
 
 

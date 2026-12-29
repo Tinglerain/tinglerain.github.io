@@ -21,25 +21,12 @@ const write = (name, content) => {
   fs.mkdirSync(path.dirname(target), { recursive: true });
   fs.writeFileSync(target, content);
 };
-const fields = [
-  [
-    "Math",
-    [
-      "微积分Ⅰ",
-      "微积分Ⅱ",
-      "线性代数",
-      "常微分方程",
-      "概率论与数理统计",
-      "复变函数与积分变换",
-    ],
-  ],
-  ["Physics", ["大学物理Ⅰ", "大学物理Ⅱ"]],
-  ["ISEE", ["电子电路基础", "无线网络应用", "数字音视频基础与制作"]],
-  ["Computer Science", ["C程序设计基础及实验"]],
-];
+const fields = ["Math", "Physics", "ISEE", "Computer Science"];
+const folders = Object.keys(require("./public-courses.json"));
 const routes = new Map();
-for (const g of groups) {
-  const field = fields.find((f) => f[1].includes(g.name))?.[0] || "Other";
+for (const [i, g] of groups.entries()) {
+  const field = folders[i].split("/")[0];
+  if (!fields.includes(field)) fields.push(field);
   routes.set(g.id, "courses/" + field + "/" + g.id + "/index.md");
 }
 for (const n of notes)
@@ -74,6 +61,12 @@ const headingId = (value) =>
     .digest("hex")
     .slice(0, 12);
 const bodies = new Map(notes.map((note) => [note.id, note.html]));
+// Keep published fragment links after two subsections were merged.
+const legacyAnchors = {
+  "3b46273ab82f": {
+    "1. 反馈组态判别": ["判断流程总结", "反馈类型的其他判断"],
+  },
+};
 const headings = new Map(
   [...bodies].map(([id, body]) => [
     id,
@@ -93,7 +86,7 @@ function anchorFor(id, anchor) {
   return item ? "#" + item.id : "";
 }
 const nav = [];
-for (const [field] of [...fields, ["Other"]]) {
+for (const field of fields) {
   const courses = [];
   for (const [i, g] of groups.entries()) {
     const from = routes.get(g.id);
@@ -121,9 +114,14 @@ for (const [field] of [...fields, ["Other"]]) {
           return (
             '\n\n<div id="' + headingId(heading) + '">' + heading + "</div>\n\n"
           );
+        const aliases = legacyAnchors[n.id]?.[headingText(heading)] ?? [];
+        const anchors = aliases
+          .map((old) => `<span id="${headingId(old)}"></span>`)
+          .join("");
         // Markdown headings must stay on one line; KaTeX SVG path data may
         // contain line breaks inside HTML attributes.
         return (
+          (anchors ? "\n\n" + anchors : "") +
           "\n\n" +
           "#".repeat(Math.min(6, +level - minLevel + 2)) +
           " " +

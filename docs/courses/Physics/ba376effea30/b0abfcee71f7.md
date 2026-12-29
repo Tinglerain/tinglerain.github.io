@@ -2,7 +2,7 @@
 
 <p>前置知识：</p>
 <ul>
-<li><a href="6cf9215682b1.html">欧姆定律与焦耳定律</a></li>
+<li><a href="d485be9c5a39.html">欧姆定律与焦耳定律</a></li>
 </ul>
 
 

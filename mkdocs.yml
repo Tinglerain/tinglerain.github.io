@@ -121,6 +121,7 @@ nav:
                   - 假设检验: courses/Math/5ed7e0f95ca6/a8a0704c2a56.md
                   - 区间估计: courses/Math/5ed7e0f95ca6/455c23251b9a.md
                   - 参数估计: courses/Math/5ed7e0f95ca6/8daed6120cd1.md
+                  - 拟合优度检验: courses/Math/5ed7e0f95ca6/018916d6f7b3.md
                   - 正态总体下的抽样分布: courses/Math/5ed7e0f95ca6/b1a1181ebe7f.md
                   - 正态总体的假设检验: courses/Math/5ed7e0f95ca6/b6f7c4e1a611.md
                   - 统计量与抽样分布: courses/Math/5ed7e0f95ca6/3015fe0d2de2.md
@@ -169,24 +170,24 @@ nav:
           - 大学物理Ⅱ:
               - 课程主页: courses/Physics/ba376effea30/index.md
               - 光学:
-                  - 人为双折射与旋光现象: courses/Physics/ba376effea30/28aa77e1b99e.md
-                  - 偏振光的干涉: courses/Physics/ba376effea30/fd3885ceac90.md
-                  - 光学器件: courses/Physics/ba376effea30/f974d6964489.md
-                  - 光干涉的应用: courses/Physics/ba376effea30/823bfaeccd48.md
-                  - 光栅衍射: courses/Physics/ba376effea30/88f2afd2fa93.md
-                  - 光的偏振: courses/Physics/ba376effea30/0da528812d2c.md
-                  - 光的双折射: courses/Physics/ba376effea30/4447af59aa0b.md
-                  - 光的反射: courses/Physics/ba376effea30/627bde69fd4c.md
-                  - 光的干涉: courses/Physics/ba376effea30/d381fd3b6b2d.md
-                  - 圆孔衍射与X射线晶体衍射: courses/Physics/ba376effea30/2bc5c6a5fc3c.md
-                  - 夫琅禾费衍射: courses/Physics/ba376effea30/73d3bdec334b.md
-                  - 折射与薄透镜: courses/Physics/ba376effea30/ec4e274d726f.md
-                  - 菲涅耳衍射: courses/Physics/ba376effea30/b0520400a50b.md
+                  - 人为双折射与旋光现象: courses/Physics/ba376effea30/9811e42382d2.md
+                  - 偏振光的干涉: courses/Physics/ba376effea30/31783a9e05ce.md
+                  - 光学器件: courses/Physics/ba376effea30/cdef7d89ea31.md
+                  - 光干涉的应用: courses/Physics/ba376effea30/b58f0fa2017c.md
+                  - 光栅衍射: courses/Physics/ba376effea30/918fa23c590c.md
+                  - 光的偏振: courses/Physics/ba376effea30/6fd150affaf6.md
+                  - 光的双折射: courses/Physics/ba376effea30/71ef1d069104.md
+                  - 光的反射: courses/Physics/ba376effea30/d5821af948a8.md
+                  - 光的干涉: courses/Physics/ba376effea30/b3de0b176f84.md
+                  - 圆孔衍射与X射线晶体衍射: courses/Physics/ba376effea30/0e42df43c943.md
+                  - 夫琅禾费衍射: courses/Physics/ba376effea30/54a81052b29a.md
+                  - 折射与薄透镜: courses/Physics/ba376effea30/8b60d78be564.md
+                  - 菲涅耳衍射: courses/Physics/ba376effea30/153eec123748.md
               - 电流:
-                  - 基尔霍夫定律: courses/Physics/ba376effea30/d7e84f95b339.md
-                  - 欧姆定律与焦耳定律: courses/Physics/ba376effea30/6cf9215682b1.md
-                  - 电动势: courses/Physics/ba376effea30/63146e71b765.md
-                  - 稳恒电流: courses/Physics/ba376effea30/7b1057e69a87.md
+                  - 基尔霍夫定律: courses/Physics/ba376effea30/e72d1bc81c01.md
+                  - 欧姆定律与焦耳定律: courses/Physics/ba376effea30/d485be9c5a39.md
+                  - 电动势: courses/Physics/ba376effea30/530b0387c463.md
+                  - 稳恒电流: courses/Physics/ba376effea30/b0abfcee71f7.md
               - 电磁感应与电磁波:
                   - 位移电流: courses/Physics/ba376effea30/618cb5f5fcd4.md
                   - 动生与感生电动势: courses/Physics/ba376effea30/779f12873ce4.md
@@ -198,14 +199,14 @@ nav:
                   - 自感、互感与磁场的能量: courses/Physics/ba376effea30/29fcb8a1c8e7.md
                   - 麦克斯韦方程组: courses/Physics/ba376effea30/5ee72a23dbcc.md
               - 磁场:
-                  - 存在磁介质时磁场的基本规律: courses/Physics/ba376effea30/021dd546ef14.md
-                  - 带电粒子在电场和磁场中的运动: courses/Physics/ba376effea30/e09bdc35125a.md
-                  - 电场和磁场的边界条件: courses/Physics/ba376effea30/f7bf35d5771c.md
-                  - 磁介质: courses/Physics/ba376effea30/217fb08732a6.md
-                  - 磁场对电流的作用: courses/Physics/ba376effea30/46f007e13e24.md
-                  - 磁感应强度: courses/Physics/ba376effea30/a2c4aa442cc2.md
-                  - 磁通量: courses/Physics/ba376effea30/e6e18c1a2afa.md
-                  - 铁磁质: courses/Physics/ba376effea30/cd6dda7f6fba.md
+                  - 存在磁介质时磁场的基本规律: courses/Physics/ba376effea30/07e9d4bbf52a.md
+                  - 带电粒子在电场和磁场中的运动: courses/Physics/ba376effea30/d4b585f04556.md
+                  - 电场和磁场的边界条件: courses/Physics/ba376effea30/39bce06a800c.md
+                  - 磁介质: courses/Physics/ba376effea30/1217d8cb7c8d.md
+                  - 磁场对电流的作用: courses/Physics/ba376effea30/b7260ab02244.md
+                  - 磁感应强度: courses/Physics/ba376effea30/f4167c9bc672.md
+                  - 磁通量: courses/Physics/ba376effea30/4885b58a2fc8.md
+                  - 铁磁质: courses/Physics/ba376effea30/2b86e63193ef.md
               - 近代物理:
                   - 一维无限深势阱: courses/Physics/ba376effea30/97351a675f00.md
                   - 不确定性关系: courses/Physics/ba376effea30/aac57bcdac35.md
@@ -252,12 +253,12 @@ nav:
                   - 基本共射放大电路: courses/ISEE/299b28dc0a4e/92efc2a56e7a.md
                   - 多级放大电路: courses/ISEE/299b28dc0a4e/9d09c0bafa66.md
               - 电路:
-                  - 储能元件: courses/ISEE/299b28dc0a4e/977f93f790bf.md
-                  - 动态电路时域分析: courses/ISEE/299b28dc0a4e/8ecefac5adcc.md
-                  - 正弦稳态电路的分析: courses/ISEE/299b28dc0a4e/f0d5a4d67aec.md
-                  - 电路基础: courses/ISEE/299b28dc0a4e/87faaf15e856.md
-                  - 电路定理: courses/ISEE/299b28dc0a4e/b5c250ea7771.md
-                  - 电路的一般分析: courses/ISEE/299b28dc0a4e/d47adac2d60b.md
+                  - 储能元件: courses/ISEE/299b28dc0a4e/c9e5fc4e18e4.md
+                  - 动态电路时域分析: courses/ISEE/299b28dc0a4e/7e9240800ad6.md
+                  - 正弦稳态电路的分析: courses/ISEE/299b28dc0a4e/4e825266f83c.md
+                  - 电路基础: courses/ISEE/299b28dc0a4e/ca07f897592e.md
+                  - 电路定理: courses/ISEE/299b28dc0a4e/e0ae8653368a.md
+                  - 电路的一般分析: courses/ISEE/299b28dc0a4e/38862604708c.md
               - 运算放大器:
                   - 理想运算放大器: courses/ISEE/299b28dc0a4e/0c1e327e3b1c.md
                   - 运放应用电路: courses/ISEE/299b28dc0a4e/2b65f72132b5.md
