@@ -3,27 +3,28 @@ const fs = require("node:fs"),
   hl = require("highlight.js"),
   katex = require("katex");
 process.chdir(__dirname + "/..");
-// Only these course folders are public. Their IDs are permanent URL components.
-const courses = require("./public-courses.json");
+// Historical URL overrides only. The vault directories determine the navigation.
+const courseIds = require("./course-ids.json");
 const noteIds = require("./note-ids.json");
-const folders = Object.keys(courses);
 const vault =
   process.env.KNOWLEDGEBASE_PATH ||
   ["../../KnowledgeBase", "../KnowledgeBase"].find((candidate) =>
-    fs.existsSync(p.join(candidate, "_Attachments")),
+    fs.existsSync(p.join(candidate, "本科课程")),
   );
-if (!vault || !folders.length)
-  throw new Error(
-    "找不到知识库或公开课程，请检查 KNOWLEDGEBASE_PATH 和 public-courses.json。",
-  );
+if (!vault) throw new Error("找不到知识库，请检查 KNOWLEDGEBASE_PATH。");
 const dir = p.resolve(vault) + "/";
-for (const folder of folders) {
-  if (
-    !/^[^._/\\][^/\\]*\/[^._/\\][^/\\]*$/.test(folder) ||
-    !fs.statSync(p.join(dir, folder), { throwIfNoEntry: false })?.isDirectory()
-  )
-    throw new Error("公开课程目录不存在或路径无效：" + folder);
+function directories(folder) {
+  return fs
+    .readdirSync(p.join(dir, folder), { withFileTypes: true })
+    .filter((entry) => entry.isDirectory() && !entry.name.startsWith("."))
+    .map((entry) => folder + "/" + entry.name)
+    .sort();
 }
+const folders = ["本科课程", "技术积累"].flatMap((section) =>
+  directories(section).flatMap(directories),
+);
+if (!folders.some((folder) => folder.startsWith("本科课程/")))
+  throw new Error("未找到课程目录，停止同步");
 const out = "assets/";
 fs.mkdirSync(out + "media", { recursive: true });
 for (const name of ["zijingang.jpeg", "statue.jpg", "yanran-poster.webp"]) {
@@ -49,10 +50,17 @@ let groups = [],
   media = new Map(),
   errors = [],
   edges = 0;
-function walkCourse(folder, g) {
+function walkCourse(folder) {
+  const g = groups.length;
+  const [section, field, topic] = folder.split("/");
+  const technical = section === "技术积累";
+  const key = field + "/" + topic;
   const name = p.basename(folder);
   groups.push({
-    id: courses[folder],
+    id: technical ? stamp(folder) : courseIds[key] || stamp(folder),
+    folder,
+    field,
+    technical,
     name,
     map: require("./course-map.cjs")(
       p.join(dir, folder, name + ".excalidraw.md"),
@@ -66,7 +74,6 @@ function walkCourse(folder, g) {
     if (
       !rel.endsWith(".md") ||
       rel.endsWith(".excalidraw.md") ||
-      rel === name + ".md" ||
       parts.some((part) => part.startsWith("."))
     )
       continue;
@@ -74,13 +81,20 @@ function walkCourse(folder, g) {
     if (!fs.lstatSync(dir + file).isFile()) continue;
     const source = fs.readFileSync(dir + file, "utf8").replace(/\r/g, "");
     if (/^publish:\s*false/m.test(source.slice(0, 300))) continue;
-    const raw = source
+    let raw = source
       .replace(/^\uFEFF?---\n[\s\S]*?\n---\n/, "")
       .replace(/^课程主页[：:].*$/gm, "")
       .trim();
     if (!raw) continue;
+    if (technical)
+      raw = raw
+        .replace(/^(\s*email\s*=\s*)\S+@\S+/gim, "$1user@example.com")
+        .replace(/\bzjh\b/g, "user")
+        .replace(/\b192\.168\.\d+\.\d+\b/g, "192.0.2.10");
     notes.push({
-      id: noteIds[file] || stamp(file),
+      id: technical
+        ? stamp(file)
+        : noteIds[key + "/" + rel] || stamp(key + "/" + rel),
       title: p.basename(file, ".md"),
       chapter: parts.slice(0, -1).join(" / "),
       g,
@@ -100,7 +114,7 @@ for (const { id } of [...groups, ...notes]) {
 // Pasted images can still be in the attachment root before classification.
 function findImage(g, name) {
   if (!/\.(png|jpe?g|webp|gif)$/i.test(name)) return;
-  for (const folder of [folders[g], ""]) {
+  for (const folder of [groups[g].folder, ""]) {
     const file = p.join("_Attachments", folder, name);
     if (fs.lstatSync(dir + file, { throwIfNoEntry: false })?.isFile())
       return file;

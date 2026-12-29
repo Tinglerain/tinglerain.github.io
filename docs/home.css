@@ -129,3 +129,30 @@ body:has(.scene):not(.hero-scrolled)[data-md-color-scheme="default"]
     margin-top: -2.4rem;
   }
 }
+
+.section-tabs {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding-inline: .8rem;
+  height: 2.4rem;
+  font-size: .72rem;
+}
+.section-tabs a {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  opacity: .84;
+  border-bottom: 2px solid transparent;
+}
+.section-tabs a:is(:hover, [aria-current]) {
+  opacity: 1;
+  border-color: currentColor;
+}
+#tech-directory { scroll-margin-top: 4rem; }
+@media (max-width: 440px) {
+  .scene .entry { gap: 8px; flex-wrap: wrap; }
+  .scene .entry a { padding-inline: 12px; font-size: 13px; }
+}
+
+.scene .entry a:nth-child(2):not(:hover) { color: #193f3e; background: #ffffffe3; }

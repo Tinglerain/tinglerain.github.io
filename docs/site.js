@@ -8,7 +8,7 @@
   const isHome = (value) => {
     const pathname = new URL(value, location.href).pathname;
     return (
-      /\/(?:index\.html)?$/.test(pathname) && !pathname.includes("/courses/")
+      /\/(?:index\.html)?$/.test(pathname) && !/^\/(courses|tech)\//.test(pathname)
     );
   };
   let scene,

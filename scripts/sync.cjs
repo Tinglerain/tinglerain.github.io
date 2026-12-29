@@ -10,7 +10,7 @@ const notes = data.notes,
   groups = data.groups;
 const docs = "docs";
 // Recreate generated course sources and media on every update.
-for (const folder of ["courses", "assets"]) {
+for (const folder of ["courses", "tech", "assets"]) {
   const target = path.resolve(docs, folder);
   if (path.dirname(target) !== path.resolve(docs))
     throw new Error("Invalid generated directory");
@@ -22,12 +22,22 @@ const write = (name, content) => {
   fs.writeFileSync(target, content);
 };
 const fields = ["Math", "Physics", "ISEE", "Computer Science"];
-const folders = Object.keys(require("./public-courses.json"));
+
 const routes = new Map();
-for (const [i, g] of groups.entries()) {
-  const field = folders[i].split("/")[0];
+const originalTopics = new Set([
+  "Computer Science/Git",
+  "Computer Science/Linux",
+  "Tools/Obsidian",
+]);
+for (const g of groups) {
+  const field = g.field;
   if (!fields.includes(field)) fields.push(field);
-  routes.set(g.id, "courses/" + field + "/" + g.id + "/index.md");
+  routes.set(
+    g.id,
+    (g.technical
+      ? "tech/" + (originalTopics.has(field + "/" + g.name) ? g.name : g.id)
+      : "courses/" + field + "/" + g.id) + "/index.md",
+  );
 }
 for (const n of notes)
   routes.set(
@@ -85,12 +95,14 @@ function anchorFor(id, anchor) {
     (headings.get(id) || []).find((h) => headingText(h.text).includes(wanted));
   return item ? "#" + item.id : "";
 }
-const nav = [];
+const nav = [],
+  tech = [];
 for (const field of fields) {
-  const courses = [];
+  const courses = [],
+    topics = [];
   for (const [i, g] of groups.entries()) {
     const from = routes.get(g.id);
-    if (!from.startsWith("courses/" + field + "/")) continue;
+    if (g.field !== field) continue;
     const units = new Map();
     for (const n of notes.filter((n) => n.g === i)) {
       const unit = n.chapter || "笔记";
@@ -214,6 +226,7 @@ for (const field of fields) {
         g.name +
         "\n\n" +
         map +
+        (units.size || map ? "" : "暂时还没有笔记。\n") +
         [...units]
           .map(
             ([name, items]) =>
@@ -229,14 +242,15 @@ for (const field of fields) {
           )
           .join("\n\n"),
     );
-    courses.push({
+    (g.technical ? topics : courses).push({
       [g.name]: [
-        { 课程主页: from },
+        { [g.technical ? "主题概览" : "课程主页"]: from },
         ...[...units].map(([name, items]) => ({ [name]: items })),
       ],
     });
   }
   if (courses.length) nav.push({ [field]: courses });
+  if (topics.length) tech.push({ [field]: topics });
 }
 write(
   "index.md",
@@ -258,6 +272,10 @@ for (const f of [
 
 const yaml = require("yaml");
 const config = yaml.parse(fs.readFileSync("mkdocs.yml", "utf8"));
-config.nav = [{ 首页: "index.md" }, { 本科课程: nav }];
+config.nav = [
+  { 首页: "index.md" },
+  { 本科课程: nav },
+  ...(tech.length ? [{ 技术积累: tech }] : []),
+];
 fs.writeFileSync("mkdocs.yml", yaml.stringify(config));
 console.log("Synchronized", notes.length, "notes into", docs);

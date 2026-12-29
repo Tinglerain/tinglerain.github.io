@@ -19,7 +19,9 @@ const assert = require("node:assert/strict");
     assert.equal(await page.locator(".md-footer").count(), 1);
     assert.equal(await page.locator(".md-tabs").count(), 1);
     assert.equal(
-      await page.locator(".indexCourses a").count(),
+      await page
+        .locator("#course-directory section:first-child .indexCourses a")
+        .count(),
       fs
         .readdirSync("docs/courses", { recursive: true })
         .filter((name) => name.endsWith("index.md")).length,
@@ -57,6 +59,29 @@ const assert = require("node:assert/strict");
         ),
       );
     }
+    const tabs = page.locator(".section-tabs a");
+    assert.deepEqual(await tabs.allTextContents(), [
+      "首页",
+      "本科课程",
+      "技术积累",
+    ]);
+    const techFields = await page
+      .locator("#tech-directory h3")
+      .allTextContents();
+    assert.ok(
+      techFields.includes("Computer Science") && techFields.includes("Tools"),
+    );
+    await tabs.filter({ hasText: "技术积累" }).click();
+    await page.waitForURL("**/tech/Git/index.html");
+    await page
+      .locator(".md-nav--primary a", { hasText: /^\s*Linux\s*$/ })
+      .first()
+      .click();
+    await page.waitForURL("**/tech/Linux/index.html");
+    await tabs.filter({ hasText: "本科课程" }).click();
+    await page.waitForURL("**/courses/Math/*/index.html");
+    await tabs.filter({ hasText: "首页" }).click();
+    await page.waitForSelector(".scene");
     const file = fs
       .readdirSync(path.join(root, "courses"), { recursive: true })
       .find((name) => name.endsWith("3f1d963a0273.html"));

@@ -1,6 +1,6 @@
 site_name: Tinglerain’s Notes
 site_url: https://tinglerain.github.io/
-site_description: 浙江大学 · 本科课程笔记
+site_description: 浙江大学 · 本科课程与技术积累
 docs_dir: docs
 site_dir: dist
 use_directory_urls: false
@@ -37,6 +37,23 @@ nav:
   - 首页: index.md
   - 本科课程:
       - Math:
+          - 复变函数与积分变换:
+              - 课程主页: courses/Math/1b624781a734/index.md
+              - 复变函数:
+                  - Laurent 级数: courses/Math/1b624781a734/0a1efcadac97.md
+                  - Taylor 级数: courses/Math/1b624781a734/e5e62a7e5295.md
+                  - 保角映射: courses/Math/1b624781a734/d7f42541db4f.md
+                  - 复变函数的积分: courses/Math/1b624781a734/c687dd033779.md
+                  - 复数基础: courses/Math/1b624781a734/2c8d32ce950b.md
+                  - 留数: courses/Math/1b624781a734/7b7e2d1e6372.md
+                  - 留数定理的应用: courses/Math/1b624781a734/5625e5743966.md
+                  - 解析函数: courses/Math/1b624781a734/f021fc40bccb.md
+                  - 解析函数零点孤立性: courses/Math/1b624781a734/2828af7b4d88.md
+              - 积分变换:
+                  - Laplace 变换: courses/Math/1b624781a734/71ca3854d61f.md
+                  - δ 函数: courses/Math/1b624781a734/71997b19cf1b.md
+                  - 拉氏变换的应用: courses/Math/1b624781a734/6416fbe2eab5.md
+                  - 拉氏逆变换: courses/Math/1b624781a734/dbfebbd82547.md
           - 常微分方程:
               - 课程主页: courses/Math/8ec5463b14c8/index.md
               - 一阶微分方程:
@@ -51,6 +68,12 @@ nav:
                   - 变量代换解一般线性微分方程: courses/Math/8ec5463b14c8/988116fcc85b.md
                   - 常系数线性微分方程: courses/Math/8ec5463b14c8/cc45b87bcc73.md
                   - 欧拉方程: courses/Math/8ec5463b14c8/2d3570bf55da.md
+          - 微积分Ⅰ:
+              - 课程主页: courses/Math/29982a63e78f/index.md
+              - 微分与积分:
+                  - 三角函数定积分: courses/Math/29982a63e78f/75c4489676e9.md
+                  - 定积分特殊换元法: courses/Math/29982a63e78f/8e7649d18d3e.md
+                  - 极限和可导: courses/Math/29982a63e78f/7d9d9b0a3123.md
           - 微积分Ⅱ:
               - 课程主页: courses/Math/4922e2892a88/index.md
               - 多元微分:
@@ -80,41 +103,6 @@ nav:
                   - 第一类曲面积分: courses/Math/4922e2892a88/03cc6e8e1cb7.md
                   - 第二类曲线积分: courses/Math/4922e2892a88/7d733bcaf1d3.md
                   - 第二类曲面积分: courses/Math/4922e2892a88/50511e82a561.md
-          - 微积分Ⅰ:
-              - 课程主页: courses/Math/29982a63e78f/index.md
-              - 微分与积分:
-                  - 三角函数定积分: courses/Math/29982a63e78f/75c4489676e9.md
-                  - 定积分特殊换元法: courses/Math/29982a63e78f/8e7649d18d3e.md
-                  - 极限和可导: courses/Math/29982a63e78f/7d9d9b0a3123.md
-          - 线性代数:
-              - 课程主页: courses/Math/4df029b6499c/index.md
-              - 特征值与空间:
-                  - 欧氏空间: courses/Math/4df029b6499c/dd76cd7741cc.md
-                  - 特征值与矩阵相似: courses/Math/4df029b6499c/6410884ee0ce.md
-                  - 结论补充: courses/Math/4df029b6499c/9d639ea19902.md
-              - 矩阵运算:
-                  - 伴随矩阵与矩阵求逆: courses/Math/4df029b6499c/a0df6011e035.md
-                  - 矩阵初等变换: courses/Math/4df029b6499c/6824c86321e7.md
-                  - 矩阵基础: courses/Math/4df029b6499c/8a83a4e18240.md
-                  - 矩阵的秩: courses/Math/4df029b6499c/a6488878c0c7.md
-                  - 矩阵转置: courses/Math/4df029b6499c/41c9f3816723.md
-          - 复变函数与积分变换:
-              - 课程主页: courses/Math/1b624781a734/index.md
-              - 复变函数:
-                  - Laurent 级数: courses/Math/1b624781a734/0a1efcadac97.md
-                  - Taylor 级数: courses/Math/1b624781a734/e5e62a7e5295.md
-                  - 保角映射: courses/Math/1b624781a734/d7f42541db4f.md
-                  - 复变函数的积分: courses/Math/1b624781a734/c687dd033779.md
-                  - 复数基础: courses/Math/1b624781a734/2c8d32ce950b.md
-                  - 留数: courses/Math/1b624781a734/7b7e2d1e6372.md
-                  - 留数定理的应用: courses/Math/1b624781a734/5625e5743966.md
-                  - 解析函数: courses/Math/1b624781a734/f021fc40bccb.md
-                  - 解析函数零点孤立性: courses/Math/1b624781a734/2828af7b4d88.md
-              - 积分变换:
-                  - Laplace 变换: courses/Math/1b624781a734/71ca3854d61f.md
-                  - δ 函数: courses/Math/1b624781a734/71997b19cf1b.md
-                  - 拉氏变换的应用: courses/Math/1b624781a734/6416fbe2eab5.md
-                  - 拉氏逆变换: courses/Math/1b624781a734/dbfebbd82547.md
           - 概率论与数理统计:
               - 课程主页: courses/Math/5ed7e0f95ca6/index.md
               - 抽样与统计:
@@ -132,6 +120,22 @@ nav:
                   - 大数定律: courses/Math/5ed7e0f95ca6/64d3cfd8b626.md
                   - 期望和方差: courses/Math/5ed7e0f95ca6/d58fd285cacf.md
                   - 随机事件与概率: courses/Math/5ed7e0f95ca6/6fa1a59872c8.md
+          - 离散数学:
+              - 课程主页: courses/Math/f08270793393/index.md
+          - 线性代数:
+              - 课程主页: courses/Math/4df029b6499c/index.md
+              - 特征值与空间:
+                  - 欧氏空间: courses/Math/4df029b6499c/dd76cd7741cc.md
+                  - 特征值与矩阵相似: courses/Math/4df029b6499c/6410884ee0ce.md
+                  - 结论补充: courses/Math/4df029b6499c/9d639ea19902.md
+              - 矩阵运算:
+                  - 伴随矩阵与矩阵求逆: courses/Math/4df029b6499c/a0df6011e035.md
+                  - 矩阵初等变换: courses/Math/4df029b6499c/6824c86321e7.md
+                  - 矩阵基础: courses/Math/4df029b6499c/8a83a4e18240.md
+                  - 矩阵的秩: courses/Math/4df029b6499c/a6488878c0c7.md
+                  - 矩阵转置: courses/Math/4df029b6499c/41c9f3816723.md
+          - 随机过程:
+              - 课程主页: courses/Math/ee67d7e5b1ed/index.md
       - Physics:
           - 大学物理Ⅰ:
               - 课程主页: courses/Physics/ffad3200eb50/index.md
@@ -224,11 +228,10 @@ nav:
                   - 静电场的能量: courses/Physics/ba376effea30/abd5dac2ef1e.md
                   - 静电平衡: courses/Physics/ba376effea30/2f1176d8d93a.md
       - ISEE:
-          - 数字音视频基础与制作:
-              - 课程主页: courses/ISEE/c8ae97d51e73/index.md
-              - 笔记:
-                  - 压缩: courses/ISEE/c8ae97d51e73/63f7f912ba87.md
-                  - 实验作业: courses/ISEE/c8ae97d51e73/6c3b602507ff.md
+          - 信号与系统:
+              - 课程主页: courses/ISEE/56c20a996d1f/index.md
+          - 数字系统设计:
+              - 课程主页: courses/ISEE/b02c0ca5b167/index.md
           - 无线网络应用:
               - 课程主页: courses/ISEE/5ff39ef550e7/index.md
               - 笔记:
@@ -267,12 +270,56 @@ nav:
                   - 放大器的高频响应: courses/ISEE/299b28dc0a4e/3f1d963a0273.md
                   - 波特图: courses/ISEE/299b28dc0a4e/5410dc18dd07.md
                   - 米勒定理: courses/ISEE/299b28dc0a4e/42b741cb8470.md
+          - 电磁场与电磁波:
+              - 课程主页: courses/ISEE/936b558a7efe/index.md
       - Computer Science:
           - C程序设计基础及实验:
               - 课程主页: courses/Computer Science/830ae4ca1700/index.md
               - 笔记:
                   - C程杂碎: courses/Computer Science/830ae4ca1700/a64b5234293e.md
                   - 指针: courses/Computer Science/830ae4ca1700/883bb45804fd.md
+      - AI:
+          - 人工智能:
+              - 课程主页: courses/AI/f25be7a8034b/index.md
+      - Robotics:
+          - 操作机器人技术:
+              - 课程主页: courses/Robotics/f9d4e9d6cf1c/index.md
+  - 技术积累:
+      - Computer Science:
+          - Git:
+              - 主题概览: tech/Git/index.md
+              - 笔记:
+                  - Basic Process: tech/Git/a20bc4683fd3.md
+                  - Branch: tech/Git/17d81cd3b35c.md
+                  - Commit: tech/Git/7ddbf05b51cc.md
+                  - Config: tech/Git/86e11552586e.md
+                  - Undo: tech/Git/86a3114de8af.md
+          - Linux:
+              - 主题概览: tech/Linux/index.md
+              - Command-Line:
+                  - 01. File Management: tech/Linux/3ee1c59c694c.md
+                  - 02. Grep: tech/Linux/4a952e53418a.md
+                  - 03. Sed: tech/Linux/eaef3c02dfa7.md
+                  - 04. Rsync: tech/Linux/51ace0c88a11.md
+                  - 05. SSH: tech/Linux/d495d5cc9178.md
+              - Ubantu Filesystem:
+                  - 01. Filesystem: tech/Linux/d473175a7454.md
+                  - 02. System: tech/Linux/73cc7b6dea6c.md
+      - Tools:
+          - Obsidian:
+              - 主题概览: tech/Obsidian/index.md
+              - Language Foundation:
+                  - Callout: tech/Obsidian/e34ce7d773d7.md
+                  - JavaScript Basics: tech/Obsidian/dc94adfa149a.md
+                  - Markdown Basics: tech/Obsidian/74a3be933fc2.md
+              - Plugin:
+                  - Style Settings & Hover Editor: tech/Obsidian/d2ee734c63a1.md
+                  - Templater: tech/Obsidian/2b20026fc91e.md
+              - Task Management:
+                  - Dataview: tech/Obsidian/ddcfe5ebf232.md
+                  - Link: tech/Obsidian/bcf412543766.md
+                  - Markdown Task Management: tech/Obsidian/ec63cd596c79.md
+                  - Organizational Tool: tech/Obsidian/99d60185be27.md
 plugins:
   - search:
       lang:

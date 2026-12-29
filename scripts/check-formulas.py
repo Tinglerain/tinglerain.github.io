@@ -19,7 +19,7 @@ def count_markup(text):
 errors = []
 total = 0
 formulas = 0
-for source in (DOCS / "courses").rglob("*.md"):
+for source in DOCS.rglob("*.md"):
     if source.name == "index.md":
         continue
     original = source.read_text("utf8")

@@ -1,0 +1,9 @@
+<nav class="md-tabs" aria-label="主导航" data-md-component="tabs">
+  <div class="md-grid section-tabs">
+    <a href="{{ nav.items[0].url | url }}" {% if page.is_homepage %}aria-current="page"{% endif %}>首页</a>
+    {% for section in nav.items[1:] %}
+      {% set first = section.children[0].children[0].children[0] %}
+      <a href="{{ first.url | url }}" {% if section.active %}aria-current="true"{% endif %}>{{ section.title }}</a>
+    {% endfor %}
+  </div>
+</nav>
